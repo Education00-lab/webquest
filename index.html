@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PedaQuest — веб-квест по основам педагогики</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🎒</div>
+        <div>
+          <div class="brand-title">PedaQuest</div>
+          <div class="brand-subtitle">Веб-квест по основам педагогики</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="#quests">К квестам</a>
+        <button class="btn btn-primary" id="btnAbout" type="button">О квесте</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Проверьте знания о педагогике в увлекательной игре</h1>
+          <p>
+            6 тематических квестов по 10 вопросов. Отправляйтесь в образовательное путешествие:
+            педагогические принципы, методы, воспитание, дидактика, педагогическое общение и управление обучением.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#quests">Начать прохождение</a>
+            <a class="btn btn-ghost" href="#instruction">Как пройти</a>
+          </div>
+          <div class="hero-stats" role="list" aria-label="Статистика квеста">
+            <div class="stat" role="listitem"><div class="stat-num">6</div><div class="stat-label">квестов</div></div>
+            <div class="stat" role="listitem"><div class="stat-num">10</div><div class="stat-label">вопросов в квесте</div></div>
+            <div class="stat" role="listitem"><div class="stat-num">🎯</div><div class="stat-label">интерактив</div></div>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Иллюстрация">
+          <img
+            class="hero-image"
+            src="assets/images/hero.jpg"
+            alt="Иллюстрация: учебник и заметки"
+            onerror="this.style.display='none'" />
+          <div class="hero-card-overlay">
+            <div class="pill">Светлый дизайн</div>
+            <div class="pill">Кликабельно</div>
+            <div class="pill">Тест + результат</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="instruction" class="section">
+      <div class="container">
+        <h2>Как пройти квест</h2>
+        <div class="instruction-grid">
+          <div class="callout">
+            <h3>1) Выберите тему</h3>
+            <p>Откройте нужный квест — карточки кликабельны.</p>
+          </div>
+          <div class="callout">
+            <h3>2) Отвечайте на вопросы</h3>
+            <p>Проверяйте себя: варианты ответов или задания на соответствие.</p>
+          </div>
+          <div class="callout">
+            <h3>3) Получите результат</h3>
+            <p>В конце покажем количество верных ответов и краткую обратную связь.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quests" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Квесты</h2>
+          <p class="muted">Выберите квест — откроется игровое прохождение.</p>
+        </div>
+
+        <div class="quests-grid" id="questsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Game modal -->
+    <div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameTitle" hidden>
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <div class="modal-kicker" id="gameKicker">Квест</div>
+            <h3 class="modal-title" id="gameTitle">Тема квеста</h3>
+          </div>
+          <button class="icon-btn" id="btnCloseModal" type="button" aria-label="Закрыть">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="game-topbar">
+            <div class="progress">
+              <div class="progress-label">Прогресс</div>
+              <div class="progress-bar" aria-hidden="true">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <div class="progress-percent" id="progressPercent">0%</div>
+            </div>
+            <div class="scorebox" aria-label="Счётчик">
+              <div class="scorerow"><span>Верно:</span> <strong id="scoreCorrect">0</strong></div>
+              <div class="scorerow"><span>Всего:</span> <strong id="scoreTotal">0</strong></div>
+            </div>
+          </div>
+
+          <div class="question-card" id="questionCard">
+            <!-- Filled by JS -->
+          </div>
+
+          <div class="game-actions" id="gameActions">
+            <button class="btn btn-primary" id="btnNext" type="button">Далее</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About modal -->
+    <div class="modal" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-dialog modal-dialog-narrow">
+        <div class="modal-header">
+          <div>
+            <div class="modal-kicker">О квесте</div>
+            <h3 class="modal-title" id="aboutTitle">PedaQuest</h3>
+          </div>
+          <button class="icon-btn" id="btnCloseAbout" type="button" aria-label="Закрыть">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="prose">
+            <p>
+              PedaQuest — это интерактивный веб-квест по основам педагогики. Квесты включают вопросы
+              по дидактике, методам обучения, воспитанию, педагогическому общению и принципам организации учебного процесса.
+            </p>
+            <p>
+              Каждый квест содержит 10 вопросов. После прохождения вы получите результат и короткую подсказку,
+              на какие темы обратить внимание.
+            </p>
+            <div class="note">
+              <strong>Важно:</strong> ответы проверяются по встроенному ключу.
+            </div>
+
+            <h3 style="margin:14px 0 6px;">Разработчики проекта</h3>
+            <ul style="margin:0; padding-left:18px; color: var(--muted); font-weight:800; line-height:1.6;">
+              <li><strong>Мусина Дильбар Узбековна</strong> — методическое сопровождение и оформление образовательного содержания.</li>
+              <li><strong>Шайхиева Гульгена Нурахматовна</strong> — подбор педагогических материалов и контроль качества вопросов.</li>
+              <li><strong>Сагдеев Тимур Ильдусович</strong> — разработка логики прохождения квеста.</li>
+              <li><strong>Кузнецов Ярослав Алексеевич</strong> — разработка интерактивного интерфейса и страниц проекта.</li>
+              <li><strong>Ситдиков Ильмир Рустамович</strong> — сбор и структурирование контента, тестирование сценариев.</li>
+              <li><strong>Надершина Лейсан Фаруховна</strong> — дизайн и визуальное оформление сайта.</li>
+            </ul>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">© <span id="year"></span> PedaQuest</div>
+      <div class="footer-right">Учитесь играя ✨</div>
+    </div>
+  </footer>
+
+  <script src="quest_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
